@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculatrice kWh/m² → Euros</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Avenir', 'Avenir Next', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: white;
+            padding: 0;
+            margin: 0;
+            overflow: visible;
+        }
+
+        .container {
+            background: white;
+            border: 2px solid #e0e4f0;
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #212430;
+            font-size: 28px;
+            margin-bottom: 12px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #58534E;
+            font-size: 17px;
+            margin-bottom: 35px;
+            text-align: center;
+        }
+
+        .input-group {
+            margin-bottom: 30px;
+        }
+
+        .input-label {
+            color: #212430;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 18px 20px;
+            font-size: 32px;
+            border: 2px solid #e0e4f0;
+            border-radius: 10px;
+            outline: none;
+            transition: all 0.3s ease;
+            color: #BFC8E2;
+            font-weight: 400;
+            font-family: 'Avenir', 'Avenir Next', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            cursor: text;
+        }
+
+        input[type="number"].has-input {
+            color: #212430;
+        }
+
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        input[type="number"]::placeholder {
+            color: #BFC8E2;
+        }
+
+        input[type="number"]:focus {
+            border-color: #5A52FF;
+            box-shadow: 0 0 0 4px rgba(90, 82, 255, 0.1);
+        }
+
+        .unit {
+            position: absolute;
+            right: 20px;
+            color: #5A52FF;
+            font-size: 18px;
+            font-weight: 600;
+            pointer-events: none;
+        }
+
+        .convert-btn {
+            width: 100%;
+            padding: 16px;
+            background: #5A52FF;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+        }
+
+        .convert-btn:hover {
+            background: #443EBF;
+        }
+
+        .convert-btn:active {
+            background: #443EBF;
+        }
+
+        .result-card {
+            background: linear-gradient(145deg, #f8f9fc 0%, #f0f2f8 100%);
+            border-radius: 16px;
+            padding: 35px;
+            text-align: center;
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+            box-shadow: 0 4px 20px rgba(33, 36, 48, 0.05);
+        }
+
+        .result-card.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .result-text {
+            color: #212430;
+            font-size: 16px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .result-value {
+            color: #5A52FF;
+            font-size: 52px;
+            font-weight: 600;
+            font-family: 'Avenir', 'Avenir Next', sans-serif;
+            margin-bottom: 5px;
+            line-height: 1;
+        }
+
+        .euro-symbol {
+            color: #5A52FF;
+            font-size: 36px;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+
+        .underline {
+            height: 4px;
+            background: linear-gradient(90deg, #0FC4B2 0%, #5A52FF 100%);
+            width: 60%;
+            margin: 15px auto 20px;
+            border-radius: 2px;
+        }
+
+        .detail-info {
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e4f0;
+        }
+
+        .detail-value {
+            font-weight: 700;
+            color: #212430;
+        }
+
+        .tarif-info {
+            color: #6b7280;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+
+        .tarif-rate {
+            font-weight: 700;
+            color: #212430;
+        }
+
+        .note {
+            margin-top: 25px;
+            padding: 0;
+            background: transparent;
+            border-radius: 0;
+            font-size: 13px;
+            color: #8b92a8;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .cta-section {
+            margin-top: 30px;
+            padding: 30px;
+            background: #F1FDFA;
+            border-radius: 10px;
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .cta-section.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .cta-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #212430;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .cta-subtitle {
+            font-size: 15px;
+            color: #58534E;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .cta-btn {
+            padding: 14px 24px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .cta-btn-primary {
+            background: #0FC4B2;
+            color: white;
+            border: none;
+        }
+
+        .cta-btn-primary:hover {
+            background: #009482;
+        }
+
+        .cta-btn-secondary {
+            background: white;
+            color: #0FC4B2;
+            border: 1px solid #0FC4B2;
+        }
+
+        .cta-btn-secondary:hover {
+            background: #f0fffe;
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+
+            input[type="number"] {
+                font-size: 24px;
+            }
+
+            .result-value {
+                font-size: 42px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>
+            <svg style="width: 26px; height: 26px; display: inline-block; vertical-align: middle; margin-right: 10px; margin-bottom: 2px;" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="2" width="18" height="20" rx="3" stroke="#5A52FF" stroke-width="2" fill="none"/>
+                <rect x="6" y="5" width="12" height="3.5" rx="1" fill="#5A52FF"/>
+                <circle cx="7.5" cy="12.5" r="1.2" fill="#5A52FF"/>
+                <circle cx="12" cy="12.5" r="1.2" fill="#5A52FF"/>
+                <circle cx="16.5" cy="12.5" r="1.2" fill="#5A52FF"/>
+                <circle cx="7.5" cy="17" r="1.2" fill="#5A52FF"/>
+                <circle cx="12" cy="17" r="1.2" fill="#5A52FF"/>
+                <circle cx="16.5" cy="17" r="1.2" fill="#5A52FF"/>
+            </svg>
+            Calculatrice : Coût de consommation électrique par m²
+        </h1>
+        <p class="subtitle">Calculez le coût de votre consommation électrique par mètre carré</p>
+
+        <div class="input-group">
+            <label class="input-label" for="kwhInput">Consommation annuelle totale</label>
+            <div class="input-wrapper">
+                <input type="number" id="kwhInput" placeholder="6000" value="6000" min="0" step="0.01">
+                <span class="unit">kWh</span>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label class="input-label" for="m2Input">Surface habitable</label>
+            <div class="input-wrapper">
+                <input type="number" id="m2Input" placeholder="100" value="100" min="0" step="0.01">
+                <span class="unit">m²</span>
+            </div>
+        </div>
+
+        <button class="convert-btn" onclick="calculate()">Calculer</button>
+
+        <div class="result-card" id="resultCard">
+            <p class="result-text">Coût par m²</p>
+            <div>
+                <span class="result-value" id="euroPerM2">0</span>
+                <span class="euro-symbol">€</span>
+            </div>
+            <div class="underline"></div>
+            <div class="detail-info">
+                <p>Coût annuel total : <span class="detail-value" id="resultValue">0</span> €</p>
+                <p>Consommation par m² : <span class="detail-value" id="kwhPerM2">0</span> kWh/m²/an</p>
+            </div>
+            <p class="tarif-info">
+                au tarif réglementé en 6 kVA option base de <span class="tarif-rate">0,1952 €/kWh</span><br>
+                vérifié le 01/10/2025.
+            </p>
+            <div class="note">
+                À noter qu'il est possible de réduire ces coûts en fonction de l'offre et du fournisseur d'électricité.
+            </div>
+        </div>
+
+        <div class="cta-section" id="ctaSection">
+            <h2 class="cta-title">Besoin d'aide personnalisée ?</h2>
+            <p class="cta-subtitle">Trouvez le tarif le plus économique pour vos besoins spécifiques</p>
+            <div class="cta-buttons">
+                <a href="tel:0970252198" class="cta-btn cta-btn-primary">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                    </svg>
+                    09 70 25 21 98
+                </a>
+                <a href="https://app.papernest.com/onboarding?linkGenerator=1&anonymous=true&pole=SEO&source=metasites&source2=papernest.com&goal=acquisition&segment=energy&medium=cta-secondary&energy.energy_type=GazElec&destination=energy" class="cta-btn cta-btn-secondary">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/>
+                    </svg>
+                    J'économise en ligne gratuitement !
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const kwhInput = document.getElementById('kwhInput');
+        const m2Input = document.getElementById('m2Input');
+        const resultCard = document.getElementById('resultCard');
+        const euroPerM2 = document.getElementById('euroPerM2');
+        const resultValue = document.getElementById('resultValue');
+        const kwhPerM2 = document.getElementById('kwhPerM2');
+        const ctaSection = document.getElementById('ctaSection');
+
+        const TARIF = 0.1952;
+
+        kwhInput.addEventListener('input', function() {
+            if (this.value) {
+                this.classList.add('has-input');
+            } else {
+                this.classList.remove('has-input');
+            }
+        });
+
+        m2Input.addEventListener('input', function() {
+            if (this.value) {
+                this.classList.add('has-input');
+            } else {
+                this.classList.remove('has-input');
+            }
+        });
+
+        kwhInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                calculate();
+            }
+        });
+
+        m2Input.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                calculate();
+            }
+        });
+
+        function calculate() {
+            const kwh = parseFloat(kwhInput.value);
+            const m2 = parseFloat(m2Input.value);
+
+            if (isNaN(kwh) || kwh < 0) {
+                alert('Veuillez entrer un nombre valide de kWh');
+                return;
+            }
+
+            if (isNaN(m2) || m2 <= 0) {
+                alert('Veuillez entrer une surface valide en m²');
+                return;
+            }
+
+            const kwhM2 = kwh / m2;
+            const totalCost = kwh * TARIF;
+            const costPerM2 = kwhM2 * TARIF;
+            
+            euroPerM2.textContent = costPerM2.toLocaleString('fr-FR', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+
+            resultValue.textContent = totalCost.toLocaleString('fr-FR', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+
+            kwhPerM2.textContent = kwhM2.toLocaleString('fr-FR', {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 1
+            });
+
+            resultCard.classList.add('show');
+            ctaSection.classList.add('show');
+            
+            setTimeout(sendHeight, 500);
+        }
+
+        function sendHeight() {
+            const height = document.documentElement.scrollHeight;
+            window.parent.postMessage({ height: height }, '*');
+        }
+
+        window.addEventListener('load', function() {
+            sendHeight();
+            setTimeout(sendHeight, 100);
+        });
+
+        const observer = new MutationObserver(function() {
+            sendHeight();
+        });
+
+        observer.observe(document.body, { 
+            childList: true, 
+            subtree: true, 
+            attributes: true,
+            attributeFilter: ['class', 'style']
+        });
+
+        window.addEventListener('resize', sendHeight);
+    </script>
+</body>
+</html>
