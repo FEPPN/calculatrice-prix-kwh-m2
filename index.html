@@ -30,7 +30,7 @@
 
         h1 {
             color: #212430;
-            font-size: 28px;
+            font-size: 18px;
             margin-bottom: 12px;
             font-weight: 700;
             text-align: center;
@@ -38,7 +38,7 @@
 
         .subtitle {
             color: #58534E;
-            font-size: 17px;
+            font-size: 16px;
             margin-bottom: 35px;
             text-align: center;
         }
@@ -49,7 +49,7 @@
 
         .input-label {
             color: #212430;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 600;
             margin-bottom: 10px;
             display: block;
@@ -63,8 +63,8 @@
 
         input[type="number"] {
             width: 100%;
-            padding: 18px 20px;
-            font-size: 32px;
+            padding: 16px 16px;
+            font-size: 16px;
             border: 1px solid #e0e4f0;
             border-radius: 5px;
             outline: none;
@@ -108,17 +108,19 @@
         }
 
         .convert-btn {
-            width: 100%;
+            width: 45%;
+            align-items: center;
             padding: 16px;
             background: #5A52FF;
             color: white;
             border: none;
             border-radius: 5px;
             font-size: 18px;
-            font-weight: 600;
+            font-weight: 400;
             cursor: pointer;
             transition: all 0.3s ease;
-            margin-bottom: 30px;
+            margin: 0 auto 30px;
+            display: block;
         }
 
         .convert-btn:hover {
@@ -156,7 +158,7 @@
 
         .result-value {
             color: #5A52FF;
-            font-size: 52px;
+            font-size: 20px;
             font-weight: 600;
             font-family: 'Avenir', 'Avenir Next', sans-serif;
             margin-bottom: 5px;
@@ -165,24 +167,24 @@
 
         .euro-symbol {
             color: #5A52FF;
-            font-size: 36px;
+            font-size: 20px;
             font-weight: 600;
             margin-left: 5px;
         }
 
         .unit-label {
             color: #5A52FF;
-            font-size: 20px;
+            font-size: 16px;
             font-weight: 600;
             margin-left: 8px;
         }
 
         .underline {
             height: 4px;
-            background: linear-gradient(90deg, #0FC4B2 0%, #5A52FF 100%);
+            background: #5A52FF;
             width: 60%;
             margin: 15px auto 20px;
-            border-radius: 2px;
+            border-radius: 5px;
         }
 
         .detail-info {
@@ -240,7 +242,7 @@
         }
 
         .cta-title {
-            font-size: 22px;
+            font-size: 16px;
             font-weight: 700;
             color: #212430;
             margin-bottom: 10px;
@@ -248,7 +250,7 @@
         }
 
         .cta-subtitle {
-            font-size: 15px;
+            font-size: 16px;
             color: #58534E;
             margin-bottom: 25px;
             text-align: center;
@@ -258,6 +260,7 @@
             display: flex;
             flex-direction: column;
             gap: 15px;
+            align-items: center;
         }
 
         .cta-btn {
@@ -273,6 +276,7 @@
             justify-content: center;
             gap: 10px;
             cursor: pointer;
+            width: 45%;
         }
 
         .cta-btn-primary {
@@ -310,11 +314,11 @@
             }
 
             input[type="number"] {
-                font-size: 24px;
+                font-size: 20px;
             }
 
             .result-value {
-                font-size: 42px;
+                font-size: 20px;
             }
         }
     </style>
@@ -439,12 +443,14 @@
             const m2 = parseFloat(m2Input.value);
 
             if (isNaN(kwh) || kwh < 0) {
-                alert('Veuillez entrer un nombre valide de kWh');
+                // Remplacer alert par une méthode plus douce si possible dans le futur
+                console.error('Veuillez entrer un nombre valide de kWh');
                 return;
             }
 
             if (isNaN(m2) || m2 <= 0) {
-                alert('Veuillez entrer une surface valide en m²');
+                // Remplacer alert par une méthode plus douce
+                console.error('Veuillez entrer une surface valide en m²');
                 return;
             }
 
